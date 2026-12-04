@@ -117,4 +117,14 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!allOk) e.preventDefault();
         });
     });
+
+    // Server error: type / select panna udane maraiyanum
+function clearServerError(e) {
+    var box = e.target.closest ? e.target.closest('.has-error') : null;
+    if (!box) return;
+    box.classList.remove('has-error');
+    box.querySelectorAll('.reg-error').forEach(function (el) { el.remove(); });
+}
+document.addEventListener('input', clearServerError);
+document.addEventListener('change', clearServerError);
 });

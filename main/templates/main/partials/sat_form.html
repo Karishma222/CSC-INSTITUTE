@@ -1,41 +1,40 @@
 {# SAT 2026 scholarship registration form. Used on the home hero and /registration/. #}
 <form method="POST" action="{% url 'registration' %}" class="sat-form" novalidate>
   {% csrf_token %}
-  {% if form.errors %}
-  <ul class="form-errors">
-    {% for field in form %}{% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}{% endfor %}
-  </ul>
-  {% endif %}
 
   <div class="form-row">
-    <div class="field">
-      <label for="reg-name">Name</label>
+    <div class="field {% if form.name.errors %}has-error{% endif %}">
+      <label for="reg-name">Name <span class="reg-req">*</span></label>
       <input type="text" id="reg-name" name="name" data-validate="name" value="{{ form.name.value|default:'' }}" placeholder="Enter your full name" autocomplete="name" required>
+      {% for error in form.name.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
-    <div class="field">
-      <label for="reg-mobile">Mobile Number</label>
+    <div class="field {% if form.mobile.errors %}has-error{% endif %}">
+      <label for="reg-mobile">Mobile Number <span class="reg-req">*</span></label>
       <input type="text" id="reg-mobile" name="mobile" data-validate="mobile" inputmode="numeric" value="{{ form.mobile.value|default:'' }}" placeholder="10-digit mobile number" autocomplete="tel" required>
+      {% for error in form.mobile.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
   </div>
   <p class="field-hint" style="margin:-.5rem 0 1rem">Enter the correct <b>Mobile Number</b> to download the SAT 2026 Admit Card</p>
 
-  <div class="field">
-    <label for="reg-email">Email ID</label>
+  <div class="field {% if form.email.errors %}has-error{% endif %}">
+    <label for="reg-email">Email ID <span class="reg-req">*</span></label>
     <input type="email" id="reg-email" name="email" data-validate="email" value="{{ form.email.value|default:'' }}" placeholder="you@example.com" autocomplete="email" required>
+    {% for error in form.email.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
   </div>
 
-  <div class="field">
-    <span class="label">Gender</span>
+  <div class="field {% if form.gender.errors %}has-error{% endif %}">
+    <span class="label">Gender <span class="reg-req">*</span></span>
     <div class="radio-group">
       <label class="radio-pill"><input type="radio" name="gender" value="male" {% if form.gender.value == 'male' %}checked{% endif %} required><span>Male</span></label>
       <label class="radio-pill"><input type="radio" name="gender" value="female" {% if form.gender.value == 'female' %}checked{% endif %}><span>Female</span></label>
       <label class="radio-pill"><input type="radio" name="gender" value="others" {% if form.gender.value == 'others' %}checked{% endif %}><span>Others</span></label>
     </div>
+    {% for error in form.gender.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
   </div>
 
   <div class="form-row">
-    <div class="field">
-      <label for="reg-qualification">Qualification</label>
+    <div class="field {% if form.qualification.errors %}has-error{% endif %}">
+      <label for="reg-qualification">Qualification <span class="reg-req">*</span></label>
       <select id="reg-qualification" name="qualification" required>
         <option value="">Select Qualification</option>
         <option value="Below 10th" {% if form.qualification.value == 'Below 10th' %}selected{% endif %}>Below 10th</option>
@@ -45,35 +44,40 @@
         <option value="UG" {% if form.qualification.value == 'UG' %}selected{% endif %}>UG</option>
         <option value="PG" {% if form.qualification.value == 'PG' %}selected{% endif %}>PG</option>
       </select>
+      {% for error in form.qualification.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
-    <div class="field">
-      <label for="reg-timing">Timings</label>
+    <div class="field {% if form.timing.errors %}has-error{% endif %}">
+      <label for="reg-timing">Timings <span class="reg-req">*</span></label>
       <select id="reg-timing" name="timing" required>
         <option value="">Select Timing</option>
         <option value="Morning" {% if form.timing.value == 'Morning' %}selected{% endif %}>8:00 AM - 12:00 PM</option>
         <option value="Afternoon" {% if form.timing.value == 'Afternoon' %}selected{% endif %}>12:00 PM - 5:00 PM</option>
         <option value="Evening" {% if form.timing.value == 'Evening' %}selected{% endif %}>5:00 PM - 9:00 PM</option>
       </select>
+      {% for error in form.timing.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
   </div>
 
   <div class="form-row">
-    <div class="field">
-      <label for="reg-district">District</label>
+    <div class="field {% if form.district.errors %}has-error{% endif %}">
+      <label for="reg-district">District <span class="reg-req">*</span></label>
       <select id="reg-district" name="district" required>
         <option value="">Select District</option>
         {% for d in districts %}<option value="{{ d }}" {% if form.district.value == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
       </select>
+      {% for error in form.district.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
-    <div class="field">
-      <label for="reg-area">Area</label>
+    <div class="field {% if form.area.errors %}has-error{% endif %}">
+      <label for="reg-area">Area <span class="reg-req">*</span></label>
       <input type="text" id="reg-area" name="area" value="{{ form.area.value|default:'' }}" placeholder="Your area / locality" required>
+      {% for error in form.area.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
     </div>
   </div>
 
-  <div class="field">
-    <label for="reg-address">Address</label>
+  <div class="field {% if form.address.errors %}has-error{% endif %}">
+    <label for="reg-address">Address <span class="reg-req">*</span></label>
     <textarea id="reg-address" name="address" rows="2" placeholder="Door no, street, city" autocomplete="street-address" required>{{ form.address.value|default:'' }}</textarea>
+    {% for error in form.address.errors %}<p class="reg-error">{{ error }}</p>{% endfor %}
   </div>
 
   <button type="submit" class="btn btn--primary btn--block btn--lg">Register Now <i class="fa-solid fa-arrow-right"></i></button>

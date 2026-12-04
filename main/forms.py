@@ -276,3 +276,9 @@ class SatBookingForm(forms.ModelForm):
 
     def clean_email(self):
         return validate_email_address(self.cleaned_data['email'])
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for n in ('name', 'mobile', 'email'):
+           if n in self.fields:
+             self.fields[n].widget.attrs['data-validate'] = n

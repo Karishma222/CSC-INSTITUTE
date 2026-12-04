@@ -358,3 +358,20 @@
     border-color: #d92d20 !important;
     background: #fff5f5 !important;
 }
+
+.sat-form .reg-req {
+    color: #d32f2f;
+    margin-left: 2px;
+}
+
+.sat-form .reg-error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.sat-form .field.has-error input,
+.sat-form .field.has-error textarea,
+.sat-form .field.has-error select {
+    border-color: #d32f2f;
+}

@@ -372,3 +372,4 @@
 .qv-chip { opacity: 0; animation: qvChip .4s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--c, 0) * 45ms + 600ms); }
 @keyframes qvChip { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 @media (max-width: 560px) { .qv-head { flex-direction: column; align-items: flex-start; padding-right: 3.5rem; } .qv-code { max-width: none; } }
+

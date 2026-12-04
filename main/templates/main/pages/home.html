@@ -452,11 +452,22 @@ document.addEventListener('DOMContentLoaded', function () {
     startX = null;
   });
 
-  window.addEventListener('load', function () {
-    var hidden = false;
-    try { hidden = localStorage.getItem(KEY) === new Date().toDateString(); } catch (e) {}
-    if (!hidden) setTimeout(open, OPEN_DELAY);
-  });
+ window.addEventListener('load', function () {
+    var seen = false;
+
+    try {
+        seen = sessionStorage.getItem('csc_offer_popup_seen') === 'true';
+
+        if (seen) return;
+
+        // Mark as shown for this browser tab session
+        sessionStorage.setItem('csc_offer_popup_seen', 'true');
+
+    } catch (e) {}
+
+    setTimeout(open, OPEN_DELAY);
+});
+
 })();
 </script>
 {% endblock %}

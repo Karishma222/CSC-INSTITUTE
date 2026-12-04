@@ -993,3 +993,16 @@
         scroll-behavior: auto !important;
     }
 }
+
+.wk-formcard .reg-req { color: #d32f2f !important; margin-left: 2px; }
+.wk-formcard .reg-error { color: #d32f2f !important; font-size: 13px; margin: 6px 0 0; }
+.wk-formcard .has-error input,
+.wk-formcard .has-error textarea,
+.wk-formcard .has-error select { border-color: #d32f2f !important; }
+
+
+.form-stack .reg-req { color: #d32f2f !important; margin-left: 2px; }
+.form-stack .reg-error { color: #d32f2f !important; font-size: 13px; margin: 6px 0 0; }
+.form-stack .has-error input,
+.form-stack .has-error textarea,
+.form-stack .has-error select { border-color: #d32f2f !important; }

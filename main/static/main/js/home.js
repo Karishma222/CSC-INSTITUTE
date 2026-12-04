@@ -42,24 +42,49 @@
 
   /* ---------------- Offer popup (admin: Special offers) ---------------- */
   function initOfferPopup() {
-    var pop = $('#offerPopup'); if (!pop) return;
-    var key = 'csc_offer_seen', ids = pop.getAttribute('data-ids') || '';
-    var slides = $$('.offer-slide', pop), n = 0, count = $('[data-offer-count]', pop);
-    function show(k) {
-      n = (k + slides.length) % slides.length;
-      slides.forEach(function (s, j) { s.classList.toggle('is-active', j === n); });
-      if (count) count.textContent = (n + 1) + ' / ' + slides.length;
+    var pop = $('#offerPopup');
+    if (!pop) return;
+
+    var key = 'csc_offer_seen';
+
+    // Already displayed in this browser tab
+    try {
+        if (sessionStorage.getItem(key) === 'true') {
+            return;
+        }
+
+        // Save before displaying the popup
+        sessionStorage.setItem(key, 'true');
+    } catch (e) {
+        console.warn('Session storage unavailable');
     }
-    var p = $('[data-offer-prev]', pop), nx = $('[data-offer-next]', pop);
-    if (p) p.addEventListener('click', function () { show(n - 1); });
-    if (nx) nx.addEventListener('click', function () { show(n + 1); });
-    var seen = null; try { seen = sessionStorage.getItem(key); } catch (e) {}
-    if (seen === ids) return;                       // already shown this visit
+
+    var slides = $$('.offer-slide', pop), n = 0;
+    var count = $('[data-offer-count]', pop);
+
+    function show(k) {
+        n = (k + slides.length) % slides.length;
+        slides.forEach(function (s, j) {
+            s.classList.toggle('is-active', j === n);
+        });
+        if (count) count.textContent = (n + 1) + ' / ' + slides.length;
+    }
+
+    var p = $('[data-offer-prev]', pop);
+    var nx = $('[data-offer-next]', pop);
+
+    if (p) p.addEventListener('click', function () {
+        show(n - 1);
+    });
+
+    if (nx) nx.addEventListener('click', function () {
+        show(n + 1);
+    });
+
     setTimeout(function () {
-      openModal(pop);
-      try { sessionStorage.setItem(key, ids); } catch (e) {}
+        openModal(pop);
     }, 1200);
-  }
+}
 
   /* ---------------- Animated programme details ---------------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
