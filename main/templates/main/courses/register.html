@@ -27,8 +27,23 @@
       <p class="muted">Please enter correct details. We will use them to contact you.</p>
       <form method="post" class="form-stack" novalidate>
         {% csrf_token %}
-        {{ form.non_field_errors }}
-        {{ form.as_p }}
+
+        {% if form.non_field_errors %}
+          {% for error in form.non_field_errors %}
+            <p class="reg-error">{{ error }}</p>
+          {% endfor %}
+        {% endif %}
+
+        {% for field in form %}
+          <div class="field {% if field.errors %}has-error{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }} <span class="reg-req">*</span></label>
+            {{ field }}
+            {% for error in field.errors %}
+              <p class="reg-error">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
         <button type="submit" class="btn btn--primary btn--block btn--lg">Continue to Payment <i class="fa-solid fa-arrow-right"></i></button>
       </form>
       <p class="form-note"><i class="fa-solid fa-user-lock"></i> Your information is safe with us.</p>

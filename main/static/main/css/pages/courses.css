@@ -80,3 +80,8 @@
 .bd-row .amount { color: var(--indigo-700); font-size: var(--fs-lg); }
 .qr-section { margin: 1.5rem 0; padding: 1.25rem; background: var(--indigo-50); border-radius: var(--r-md); display: grid; justify-items: center; gap: .4rem; }
 .qr-section .qr img { margin: .5rem auto; }
+.form-stack .reg-req { color: #d32f2f !important; margin-left: 2px; }
+.form-stack .reg-error { color: #d32f2f !important; font-size: 13px; margin: 6px 0 0; }
+.form-stack .has-error input,
+.form-stack .has-error textarea,
+.form-stack .has-error select { border-color: #d32f2f !important; }
